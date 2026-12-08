@@ -10,7 +10,7 @@ pub enum KeystoreError {
     /// An error thrown by the Rust `std::io` module.
     #[error("IO: {0}")]
     StdIo(String),
-    /// An error thrown by the [Serde JSON](https://docs.serde.rs/serde_json/) crate.
+    /// An error while decoding or encoding JSON.
     #[error("serde-json: {0}")]
     SerdeJson(String),
     /// Invalid scrypt output length
@@ -53,8 +53,8 @@ impl From<std::io::Error> for KeystoreError {
     }
 }
 
-impl From<serde_json::Error> for KeystoreError {
-    fn from(e: serde_json::Error) -> KeystoreError {
+impl From<sonic_rs::Error> for KeystoreError {
+    fn from(e: sonic_rs::Error) -> KeystoreError {
         KeystoreError::SerdeJson(e.to_string())
     }
 }

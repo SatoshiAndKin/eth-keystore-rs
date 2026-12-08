@@ -106,7 +106,7 @@ where
     let mut file = File::open(path)?;
     let mut contents = String::new();
     file.read_to_string(&mut contents)?;
-    let keystore: EthKeystore = serde_json::from_str(&contents)?;
+    let keystore: EthKeystore = sonic_rs::from_str(&contents)?;
 
     // Derive the key.
     let key = match keystore.crypto.kdfparams {
@@ -249,7 +249,7 @@ where
         #[cfg(feature = "geth-compat")]
         address: address_from_pk(&pk)?,
     };
-    let contents = serde_json::to_string(&keystore)?;
+    let contents = sonic_rs::to_string(&keystore)?;
 
     // Create a file in write-only mode, to store the encrypted JSON keystore.
     let mut file = File::create(dir.as_ref().join(&name))?;

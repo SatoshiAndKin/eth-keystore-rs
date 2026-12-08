@@ -112,7 +112,7 @@ mod tests {
             "id": "6c4485f3-3cc0-4081-848e-8bf489f2c262",
             "version": 3
         }"#;
-        let keystore: EthKeystore = serde_json::from_str(data).unwrap();
+        let keystore: EthKeystore = sonic_rs::from_str(data).unwrap();
         assert_eq!(
             keystore.address.as_bytes().to_vec(),
             hex::decode("00000398232e2064f896018496b4b44b3d62751f").unwrap()
@@ -142,7 +142,7 @@ mod tests {
             "id" : "3198bc9c-6672-5ab3-d995-4942343ae5b6",
             "version" : 3
         }"#;
-        let keystore: EthKeystore = serde_json::from_str(data).unwrap();
+        let keystore: EthKeystore = sonic_rs::from_str(data).unwrap();
         assert_eq!(keystore.version, 3);
         assert_eq!(
             keystore.id,
@@ -202,7 +202,7 @@ mod tests {
             "id" : "3198bc9c-6672-5ab3-d995-4942343ae5b6",
             "version" : 3
         }"#;
-        let keystore: EthKeystore = serde_json::from_str(data).unwrap();
+        let keystore: EthKeystore = sonic_rs::from_str(data).unwrap();
         assert_eq!(keystore.version, 3);
         assert_eq!(
             keystore.id,
